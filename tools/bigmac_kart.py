@@ -208,12 +208,12 @@ dikey = f"""<!DOCTYPE html>
 </head>
 <body>
   <div class="ust"><div class="marka">🌯 Tantuni Endeksi × 🍔 Big Mac</div><div class="tarih">{donem}</div></div>
-  <h1><span>Tantuni {tr(tl_t, 1)} kat</span> pahalandı,<br><span class="b">Big Mac {tr(tl_b, 1)} kat</span></h1>
-  <div class="alt-yazi">Ankara'da aynı işletmenin et tantunisi ile Türkiye'deki Big Mac'in TL fiyatı.<br>İki bağımsız ölçüm neredeyse aynı hızda yükseliyor.</div>
-  <div class="lejant"><span><i style="background:#ff8c42"></i>Tantuni (Ankara)</span><span><i style="background:#ffd700"></i>Big Mac (Türkiye, The Economist)</span></div>
+  <h1>Tantuni dolarla<br><span>{tr(son['t_usd'] / ilk['t_usd'], 1)} kat pahalandı</span></h1>
+  <div class="alt-yazi">Ankara'da aynı işletmenin et tantunisi ${tr(ilk['t_usd'])} idi, şimdi ${tr(son['t_usd'])}.<br>Türkiye'deki, ABD'deki ve Dubai'deki Big Mac'i geride bıraktı, yalnız Zürih önde.</div>
+  <div class="lejant"><span><i style="background:#ff8c42"></i>Tantuni (Ankara)</span><span><i style="background:#ffd700"></i>Big Mac Türkiye</span><span><i style="background:#c08cff"></i>Zürih</span><span><i style="background:#4aa3ff"></i>ABD (ulusal fiyat)</span><span><i style="background:#2ed573"></i>Dubai</span></div>
   <div class="govde">
     <div>
-      {svg_tl()}
+      {svg(W=740, H=960, pl=52, pr=124, pt=26, pb=48, olcek=1.4, ymin=1.0)}
     </div>
     <div class="yan">
       <div class="kutu"><div class="kutu-ad">TL fiyatı<br>{donem.replace(' - ', ' → ')}</div>
@@ -225,10 +225,10 @@ dikey = f"""<!DOCTYPE html>
       <div class="kutu"><div class="kutu-ad">Dolar karşılığı</div>
         <div class="sat">Tantuni<b class="t">${tr(ilk['t_usd'])} → ${tr(son['t_usd'])}</b></div>
         <div class="sat">Big Mac<b class="b">${tr(ilk['bm_usd'])} → ${tr(son['bm_usd'])}</b></div></div>
-      <div class="not">Dolarla bakınca Türkiye'deki Big Mac artık <b>Dubai'den (${tr(son['are'])})</b> ve <b>ABD'den (${tr(son['us'])})</b> pahalı.</div>
+      <div class="not">Türkiye'deki Big Mac de Ocak 2021'de Dubai'dekinin <b>yarı fiyatınaydı</b>, Temmuz 2026'da <b>%{tr((son['bm_usd'] / son['are'] - 1) * 100, 0)} pahalı</b>.</div>
     </div>
   </div>
-  <div class="alt"><span>Big Mac verisi: The Economist, Ocak ve Temmuz ölçümleri.<br>Tantuni o tarihteki fiyat, dolar için iki ürüne aynı kur.</span><span class="site">tantuni.oguzergin.net</span></div>
+  <div class="alt"><span>Big Mac verisi: The Economist, ülke fiyatı (Dubai için BAE, Zürih için İsviçre).<br>Tantuni o tarihteki fiyat, dolar için iki ürüne aynı kur.</span><span class="site">tantuni.oguzergin.net</span></div>
 </body>
 </html>
 """
