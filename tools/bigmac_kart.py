@@ -84,6 +84,30 @@ def svg(W=720, H=440, pl=44, pr=96, pt=22, pb=36, olcek=1.0, ymin=0.0):
     return '\n'.join(o)
 
 
+def svg_tl(W=740, H=960, pl=70, pr=124, pt=26, pb=48, olcek=1.4):
+    """TL fiyatları: tantuni ve Türkiye'deki Big Mac aynı eksende."""
+    n = len(veri)
+    ymax = 400.0
+    X = lambda i: pl + i * (W - pl - pr) / (n - 1)
+    Y = lambda v: pt + (1 - v / ymax) * (H - pt - pb)
+    o = [f'<svg viewBox="0 0 {W} {H}" width="{W}" height="{H}" xmlns="http://www.w3.org/2000/svg">']
+    for v in (100, 200, 300, 400):
+        o.append(f'<line x1="{pl}" x2="{W - pr + 20}" y1="{Y(v):.1f}" y2="{Y(v):.1f}" stroke="rgba(255,255,255,0.07)" stroke-dasharray="4 6"/>')
+        o.append(f'<text x="0" y="{Y(v) + 5:.1f}" fill="#6e6e8c" font-size="{14 * olcek:.0f}">₺{v}</text>')
+    o.append(f'<line x1="{pl}" x2="{W - pr + 20}" y1="{Y(0):.1f}" y2="{Y(0):.1f}" stroke="rgba(255,255,255,0.14)"/>')
+    for i, v in enumerate(veri):
+        if v['d'].month == 1:
+            o.append(f'<text x="{X(i):.1f}" y="{H - 10}" text-anchor="middle" fill="#8585a5" font-size="{15 * olcek:.0f}" font-weight="600">{v["d"].year}</text>')
+    for key, renk, kal, dy in (('bm', '#ffd700', 3.6, 10), ('t', '#ff8c42', 4.8, -2)):
+        o.append('<polyline points="' + ' '.join(f'{X(i):.1f},{Y(v[key]):.1f}' for i, v in enumerate(veri)) +
+                 f'" fill="none" stroke="{renk}" stroke-width="{kal * olcek:.1f}" stroke-linejoin="round"/>')
+        for i, v in enumerate(veri):
+            o.append(f'<circle cx="{X(i):.1f}" cy="{Y(v[key]):.1f}" r="{3.8 * olcek:.1f}" fill="{renk}"/>')
+        o.append(f'<text x="{X(n - 1) + 12:.1f}" y="{Y(son[key]) + dy * olcek:.1f}" fill="{renk}" font-size="{21 * olcek:.0f}" font-weight="800">₺{tr(son[key], 0)}</text>')
+    o.append('</svg>')
+    return chr(10).join(o)
+
+
 tl_t = son['t'] / ilk['t']
 tl_b = son['bm'] / ilk['bm']
 html = f"""<!DOCTYPE html>
@@ -163,7 +187,7 @@ dikey = f"""<!DOCTYPE html>
   .marka {{ font-size: 26px; font-weight: 700; color: #ff8c42; }}
   .tarih {{ font-size: 22px; color: #8585a5; }}
   h1 {{ font-size: 64px; font-weight: 900; letter-spacing: -1.6px; line-height: 1.08; margin-top: 22px; }}
-  h1 span {{ color: #ff8c42; }}
+  h1 span {{ color: #ff8c42; }} h1 .b {{ color: #ffd700; }}
   .alt-yazi {{ font-size: 22px; color: #a8a8c4; margin-top: 16px; line-height: 1.4; }}
   .lejant {{ display: flex; flex-wrap: wrap; gap: 10px 28px; font-size: 21px; color: #c7c7dd; margin-top: 26px; }}
   .lejant i {{ display: inline-block; width: 22px; height: 5px; border-radius: 3px; margin-right: 9px; vertical-align: middle; }}
@@ -184,12 +208,12 @@ dikey = f"""<!DOCTYPE html>
 </head>
 <body>
   <div class="ust"><div class="marka">🌯 Tantuni Endeksi × 🍔 Big Mac</div><div class="tarih">{donem}</div></div>
-  <h1>Türkiye'de Big Mac,<br><span>Dubai'yi ve ABD'yi geçti</span></h1>
-  <div class="alt-yazi">Dolar karşılığı fiyatlar, The Economist'in yılda iki Big Mac ölçümünde. Tantuni Ankara'da aynı işletme.</div>
-  <div class="lejant"><span><i style="background:#ff8c42"></i>Tantuni</span><span><i style="background:#ffd700"></i>Big Mac Türkiye</span><span><i style="background:#c08cff"></i>Zürih</span><span><i style="background:#4aa3ff"></i>ABD (ulusal fiyat)</span><span><i style="background:#2ed573"></i>Dubai</span></div>
+  <h1><span>Tantuni {tr(tl_t, 1)} kat</span> pahalandı,<br><span class="b">Big Mac {tr(tl_b, 1)} kat</span></h1>
+  <div class="alt-yazi">Ankara'da aynı işletmenin et tantunisi ile Türkiye'deki Big Mac'in TL fiyatı.<br>İki bağımsız ölçüm neredeyse aynı hızda yükseliyor.</div>
+  <div class="lejant"><span><i style="background:#ff8c42"></i>Tantuni (Ankara)</span><span><i style="background:#ffd700"></i>Big Mac (Türkiye, The Economist)</span></div>
   <div class="govde">
     <div>
-      {svg(W=740, H=960, pl=52, pr=124, pt=26, pb=48, olcek=1.4, ymin=1.0)}
+      {svg_tl()}
     </div>
     <div class="yan">
       <div class="kutu"><div class="kutu-ad">TL fiyatı<br>{donem.replace(' - ', ' → ')}</div>
@@ -198,11 +222,13 @@ dikey = f"""<!DOCTYPE html>
       <div class="kutu"><div class="kutu-ad">Net asgari ücretle kaç tane?</div>
         <div class="sat">Tantuni<b class="t">{round(ilk['w'] / ilk['t'])} → {round(son['w'] / son['t'])}</b></div>
         <div class="sat">Big Mac<b class="b">{round(ilk['w'] / ilk['bm'])} → {round(son['w'] / son['bm'])}</b></div></div>
-      <div class="not">Türkiye'de Big Mac Ocak 2021'de Dubai'dekinin <b>yarı fiyatınaydı</b>, Temmuz 2026'da <b>%{tr((son['bm_usd'] / son['are'] - 1) * 100, 0)} pahalı</b>.
-        Big Mac Endeksi'ne göre TL 2014'ten beri ilk kez değerinin üstünde (+%{tr((son['bm_usd'] / son['us'] - 1) * 100, 0)}).</div>
+      <div class="kutu"><div class="kutu-ad">Dolar karşılığı</div>
+        <div class="sat">Tantuni<b class="t">${tr(ilk['t_usd'])} → ${tr(son['t_usd'])}</b></div>
+        <div class="sat">Big Mac<b class="b">${tr(ilk['bm_usd'])} → ${tr(son['bm_usd'])}</b></div></div>
+      <div class="not">Dolarla bakınca Türkiye'deki Big Mac artık <b>Dubai'den (${tr(son['are'])})</b> ve <b>ABD'den (${tr(son['us'])})</b> pahalı.</div>
     </div>
   </div>
-  <div class="alt"><span>Big Mac verisi: The Economist, ülke fiyatı<br>(Dubai için BAE, Zürih için İsviçre)</span><span class="site">tantuni.oguzergin.net</span></div>
+  <div class="alt"><span>Big Mac verisi: The Economist, Ocak ve Temmuz ölçümleri.<br>Tantuni o tarihteki fiyat, dolar için iki ürüne aynı kur.</span><span class="site">tantuni.oguzergin.net</span></div>
 </body>
 </html>
 """
