@@ -209,7 +209,7 @@ dikey = f"""<!DOCTYPE html>
 <body>
   <div class="ust"><div class="marka">🌯 Tantuni Endeksi × 🍔 Big Mac</div><div class="tarih">{donem}</div></div>
   <h1>Tantuni dolarla<br><span>{tr(son['t_usd'] / ilk['t_usd'], 1)} kat pahalandı</span></h1>
-  <div class="alt-yazi">Ankara'da aynı işletmenin et tantunisi ${tr(ilk['t_usd'])} idi, şimdi ${tr(son['t_usd'])}.<br>Türkiye'deki, ABD'deki ve Dubai'deki Big Mac'i geride bıraktı, yalnız Zürih önde.</div>
+  <div class="alt-yazi">Ankara'da aynı işletmenin et tantunisi {AY[ilk['d'].month]} {ilk['d'].year}'de ${tr(ilk['t_usd'])}, {AY[son['d'].month]} {son['d'].year}'da ${tr(son['t_usd'])}.<br>Türkiye'deki, ABD'deki ve Dubai'deki Big Mac'i geride bıraktı, yalnız Zürih önde.</div>
   <div class="lejant"><span><i style="background:#ff8c42"></i>Tantuni (Ankara)</span><span><i style="background:#ffd700"></i>Big Mac Türkiye</span><span><i style="background:#c08cff"></i>Zürih</span><span><i style="background:#4aa3ff"></i>ABD (ulusal fiyat)</span><span><i style="background:#2ed573"></i>Dubai</span></div>
   <div class="govde">
     <div>
