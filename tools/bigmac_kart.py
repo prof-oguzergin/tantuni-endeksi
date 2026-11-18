@@ -57,29 +57,29 @@ def tr(x, nd=2):
     return s.replace(',', 'X').replace('.', ',').replace('X', '.')
 
 
-def svg(W=720, H=440, pl=44, pr=96, pt=22, pb=36):
+def svg(W=720, H=440, pl=44, pr=96, pt=22, pb=36, olcek=1.0, ymin=0.0):
     n = len(veri)
     ymax = 10.0
     X = lambda i: pl + i * (W - pl - pr) / (n - 1)
-    Y = lambda v: pt + (1 - v / ymax) * (H - pt - pb)
+    Y = lambda v: pt + (1 - (v - ymin) / (ymax - ymin)) * (H - pt - pb)
     o = [f'<svg viewBox="0 0 {W} {H}" width="{W}" height="{H}" xmlns="http://www.w3.org/2000/svg">']
     for v in (2, 4, 6, 8, 10):
         o.append(f'<line x1="{pl}" x2="{W - pr + 20}" y1="{Y(v):.1f}" y2="{Y(v):.1f}" stroke="rgba(255,255,255,0.07)" stroke-dasharray="4 6"/>')
-        o.append(f'<text x="0" y="{Y(v) + 5:.1f}" fill="#6e6e8c" font-size="14">${v}</text>')
-    o.append(f'<line x1="{pl}" x2="{W - pr + 20}" y1="{Y(0):.1f}" y2="{Y(0):.1f}" stroke="rgba(255,255,255,0.14)"/>')
+        o.append(f'<text x="0" y="{Y(v) + 5:.1f}" fill="#6e6e8c" font-size="{14 * olcek:.0f}">${v}</text>')
+    o.append(f'<line x1="{pl}" x2="{W - pr + 20}" y1="{Y(ymin):.1f}" y2="{Y(ymin):.1f}" stroke="rgba(255,255,255,0.14)"/>')
     for i, v in enumerate(veri):
         if v['d'].month == 1:
-            o.append(f'<text x="{X(i):.1f}" y="{H - 10}" text-anchor="middle" fill="#8585a5" font-size="15" font-weight="600">{v["d"].year}</text>')
+            o.append(f'<text x="{X(i):.1f}" y="{H - 10}" text-anchor="middle" fill="#8585a5" font-size="{15 * olcek:.0f}" font-weight="600">{v["d"].year}</text>')
     seriler = [('are', '#2ed573', 'Big Mac Dubai'), ('us', '#4aa3ff', 'Big Mac ABD'), ('che', '#c08cff', 'Big Mac Zürih'),
                ('bm_usd', '#ffd700', 'Big Mac Türkiye'), ('t_usd', '#ff8c42', 'Tantuni')]
     for key, renk, ad in seriler:
-        kal = 4.4 if key == 't_usd' else (3.4 if key == 'bm_usd' else 2.6)
+        kal = (4.4 if key == 't_usd' else (3.4 if key == 'bm_usd' else 2.6)) * olcek
         o.append('<polyline points="' + ' '.join(f'{X(i):.1f},{Y(v[key]):.1f}' for i, v in enumerate(veri)) +
-                 f'" fill="none" stroke="{renk}" stroke-width="{kal}" stroke-linejoin="round"/>')
+                 f'" fill="none" stroke="{renk}" stroke-width="{kal:.1f}" stroke-linejoin="round"/>')
         for i, v in enumerate(veri):
-            o.append(f'<circle cx="{X(i):.1f}" cy="{Y(v[key]):.1f}" r="3.6" fill="{renk}"/>')
+            o.append(f'<circle cx="{X(i):.1f}" cy="{Y(v[key]):.1f}" r="{3.6 * olcek:.1f}" fill="{renk}"/>')
         y_son = Y(son[key])
-        o.append(f'<text x="{X(n - 1) + 12:.1f}" y="{y_son + 6:.1f}" fill="{renk}" font-size="19" font-weight="800">${tr(son[key])}</text>')
+        o.append(f'<text x="{X(n - 1) + 12:.1f}" y="{y_son + 6 * olcek:.1f}" fill="{renk}" font-size="{19 * olcek:.0f}" font-weight="800">${tr(son[key])}</text>')
     o.append('</svg>')
     return '\n'.join(o)
 
@@ -145,6 +145,68 @@ html = f"""<!DOCTYPE html>
 </html>
 """
 (KOK / 'tools' / 'bigmac-karti.html').write_text(html, encoding='utf-8', newline='\n')
+
+# Dikey kart (1200x1500): grafik solda ve uzun, kutular sağda. X, LinkedIn ve Instagram için.
+donem = f"{AY[ilk['d'].month]} {ilk['d'].year} - {AY[son['d'].month]} {son['d'].year}"
+dikey = f"""<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  html, body {{ width: 1200px; height: 1500px; }}
+  body {{ font-family: 'Inter', sans-serif; color: #f0f0f5; position: relative; padding: 52px 56px 0;
+    background: radial-gradient(ellipse 70% 50% at 30% 45%, rgba(255,140,66,0.11) 0%, transparent 62%),
+                linear-gradient(160deg, #0f0f13 0%, #1a0f05 52%, #0f0a05 100%); }}
+  .ust {{ display: flex; justify-content: space-between; align-items: baseline; }}
+  .marka {{ font-size: 26px; font-weight: 700; color: #ff8c42; }}
+  .tarih {{ font-size: 22px; color: #8585a5; }}
+  h1 {{ font-size: 64px; font-weight: 900; letter-spacing: -1.6px; line-height: 1.08; margin-top: 22px; }}
+  h1 span {{ color: #ff8c42; }}
+  .alt-yazi {{ font-size: 22px; color: #a8a8c4; margin-top: 16px; line-height: 1.4; }}
+  .lejant {{ display: flex; flex-wrap: wrap; gap: 10px 28px; font-size: 21px; color: #c7c7dd; margin-top: 26px; }}
+  .lejant i {{ display: inline-block; width: 22px; height: 5px; border-radius: 3px; margin-right: 9px; vertical-align: middle; }}
+  .govde {{ display: flex; gap: 28px; margin-top: 18px; }}
+  .yan {{ flex: 1; display: flex; flex-direction: column; gap: 18px; padding-top: 10px; }}
+  .kutu {{ background: rgba(255,255,255,0.035); border: 1px solid rgba(255,255,255,0.07); border-radius: 16px; padding: 18px 22px; }}
+  .kutu-ad {{ font-size: 18px; color: #9a9ab8; font-weight: 600; margin-bottom: 10px; line-height: 1.35; }}
+  .sat {{ margin-top: 10px; font-size: 19px; color: #c7c7dd; }}
+  .sat b {{ display: block; font-size: 34px; font-weight: 900; letter-spacing: -0.6px; margin-top: 2px; }}
+  .sat .t {{ color: #ff8c42; }} .sat .b {{ color: #ffd700; }}
+  .not {{ font-size: 20px; color: #d8d8ea; line-height: 1.5; background: rgba(74,163,255,0.08);
+          border-left: 4px solid #4aa3ff; border-radius: 12px; padding: 18px 20px; }}
+  .not b {{ color: #8cc4ff; }}
+  .alt {{ position: absolute; left: 56px; right: 56px; bottom: 34px; display: flex; justify-content: space-between; align-items: baseline;
+          font-size: 18px; color: #8585a5; border-top: 1px solid rgba(255,255,255,0.07); padding-top: 18px; }}
+  .alt .site {{ color: #ff8c42; font-weight: 700; font-size: 24px; }}
+</style>
+</head>
+<body>
+  <div class="ust"><div class="marka">🌯 Tantuni Endeksi × 🍔 Big Mac</div><div class="tarih">{donem}</div></div>
+  <h1>Türkiye'de Big Mac,<br><span>Dubai'yi ve ABD'yi geçti</span></h1>
+  <div class="alt-yazi">Dolar karşılığı fiyatlar, The Economist'in yılda iki Big Mac ölçümünde. Tantuni Ankara'da aynı işletme.</div>
+  <div class="lejant"><span><i style="background:#ff8c42"></i>Tantuni</span><span><i style="background:#ffd700"></i>Big Mac Türkiye</span><span><i style="background:#c08cff"></i>Zürih</span><span><i style="background:#4aa3ff"></i>ABD (ulusal fiyat)</span><span><i style="background:#2ed573"></i>Dubai</span></div>
+  <div class="govde">
+    <div>
+      {svg(W=740, H=960, pl=52, pr=124, pt=26, pb=48, olcek=1.4, ymin=1.0)}
+    </div>
+    <div class="yan">
+      <div class="kutu"><div class="kutu-ad">TL fiyatı<br>{donem.replace(' - ', ' → ')}</div>
+        <div class="sat">Tantuni ₺{tr(ilk['t'], 0)} → ₺{tr(son['t'], 0)}<b class="t">{tr(tl_t, 1)} kat</b></div>
+        <div class="sat">Big Mac ₺{tr(ilk['bm'])} → ₺{tr(son['bm'], 0)}<b class="b">{tr(tl_b, 1)} kat</b></div></div>
+      <div class="kutu"><div class="kutu-ad">Net asgari ücretle kaç tane?</div>
+        <div class="sat">Tantuni<b class="t">{round(ilk['w'] / ilk['t'])} → {round(son['w'] / son['t'])}</b></div>
+        <div class="sat">Big Mac<b class="b">{round(ilk['w'] / ilk['bm'])} → {round(son['w'] / son['bm'])}</b></div></div>
+      <div class="not">Türkiye'de Big Mac Ocak 2021'de Dubai'dekinin <b>yarı fiyatınaydı</b>, Temmuz 2026'da <b>%{tr((son['bm_usd'] / son['are'] - 1) * 100, 0)} pahalı</b>.
+        Big Mac Endeksi'ne göre TL 2014'ten beri ilk kez değerinin üstünde (+%{tr((son['bm_usd'] / son['us'] - 1) * 100, 0)}).</div>
+    </div>
+  </div>
+  <div class="alt"><span>Big Mac verisi: The Economist, ülke fiyatı<br>(Dubai için BAE, Zürih için İsviçre)</span><span class="site">tantuni.oguzergin.net</span></div>
+</body>
+</html>
+"""
+(KOK / 'tools' / 'bigmac-karti-dikey.html').write_text(dikey, encoding='utf-8', newline='\n')
 for v in veri:
     print(v['d'], f"ARE ${v['are']:.2f} CHE ${v['che']:.2f} BM {v['bm']:.2f} ${v['bm_usd']:.2f} US ${v['us']:.2f} | T {v['t']:.0f} ${v['t_usd']:.2f} | t/BM {v['t']/v['bm']:.2f} | ucret {v['w']} BM {v['w']/v['bm']:.0f} T {v['w']/v['t']:.0f}")
 print('TL kat: tantuni', round(tl_t, 2), 'bigmac', round(tl_b, 2))
