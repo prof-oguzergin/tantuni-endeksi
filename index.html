@@ -1078,7 +1078,7 @@
     <!-- MIDDLE: Big price display -->
     <div class="hero-price-block">
       <div class="hero-price-value">₺440</div>
-      <div class="hero-price-meta">25,9x artış &nbsp;·&nbsp; %2.488 &nbsp;·&nbsp; $8,64</div>
+      <div class="hero-price-meta">25,9x artış &nbsp;·&nbsp; %2.488 &nbsp;·&nbsp; $8,53</div>
       <div class="hero-price-sub">
         <span class="up-arrow">↑</span> ₺420'den &nbsp;→&nbsp; <strong>+%4,8</strong> &nbsp;·&nbsp; 25 Eki 2026
       </div>
@@ -1140,7 +1140,7 @@
         <span class="timeline-year" style="color:var(--accent-orange); font-weight:800;">2026</span>
         <div class="timeline-dot current" style="background:#ff4757;"></div>
         <span class="timeline-price" style="color:var(--accent-orange);">₺440</span>
-        <span class="timeline-dollar">$8,64</span>
+        <span class="timeline-dollar">$8,53</span>
       </div>
 
     </div><!-- /hero-timeline -->
@@ -1148,8 +1148,8 @@
     <!-- MINI STAT CARDS -->
     <div class="hero-mini-stats">
       <div class="hero-mini-card"><strong>64</strong> tantuni/maaş</div>
-      <div class="hero-mini-card"><strong>13,6</strong> tantuni/gr altın</div>
-      <div class="hero-mini-card">Son güncelleme: <strong>3 Aralık 2026</strong></div>
+      <div class="hero-mini-card"><strong>13,5</strong> tantuni/gr altın</div>
+      <div class="hero-mini-card">Son güncelleme: <strong>23 Aralık 2026</strong></div>
     </div>
 
   </div>
@@ -1183,7 +1183,7 @@
         <span class="badge badge-yellow">🟡 90–120 : günde 3</span> &nbsp;
         <span class="badge badge-orange">🟠 60–90 : günde 2</span> &nbsp;
         <span class="badge badge-red">🔴 60 altı : günde 2'den az</span>
-        <div style="margin-top:8px;">Gri çizgiler 30 günlük bir ayda asgari ücretle her gün kaç tantuni alınabildiğini gösterir. Mor çizgi Aralık 2020'deki 137 tantuninin yarısıdır.</div>
+        <div style="margin-top:8px;">Gri çizgiler 30 günlük bir ayda asgari ücretle her gün kaç tantuni alınabildiğini gösterir. Mor çizgi Aralık 2020'deki 137 tantuninin yarısıdır. <span id="wage-kosullu"></span></div>
       </div>
       <div class="chart-container tall">
         <canvas id="wageChart" role="img" aria-label="Net asgari ücretle alınabilecek tantuni sayısının zaman içindeki değişimi"></canvas>
@@ -1288,7 +1288,7 @@
         <div class="fun-fact-title">Altın ile Tantuni Yarışı</div>
         <div class="fun-fact-text">
           2020'de 1 gram altınla <span class="fun-fact-highlight">27,5 tantuni</span> alınırdı.
-          Aralık 2026'da aynı gramla sadece <span class="fun-fact-highlight">~13,6 tantuni</span> alınıyor.
+          Aralık 2026'da aynı gramla sadece <span class="fun-fact-highlight">~13,5 tantuni</span> alınıyor.
           Altın fiyatları da arttı ama tantuni daha hızlı pahalandı!
         </div>
       </div>
@@ -1297,7 +1297,7 @@
         <span class="fun-fact-emoji">💵</span>
         <div class="fun-fact-title">Dolar Bazında Artış</div>
         <div class="fun-fact-text">
-          Tantuni fiyatı dolar bazında da <span class="fun-fact-highlight">3,9 kat</span> arttı: $2,19'dan $8,64'e.
+          Tantuni fiyatı dolar bazında da <span class="fun-fact-highlight">3,9 kat</span> arttı: $2,19'dan $8,53'e.
           Bu, sadece kur etkisiyle değil, gerçek bir fiyat artışı olduğunu gösteriyor.
         </div>
       </div>
@@ -1395,7 +1395,7 @@
     <div class="method-notes">
       <ul>
         <li>Grafiklerde her nokta bir gözlemdir. Gözlem tarihleri eşit aralıklı olmadığı için yatay eksen zamanla orantılı değildir.</li>
-        <li>Son fiyat gözlemi <strong id="method-last-price">3 Aralık 2026</strong> tarihli, son enflasyon verisi <strong id="method-last-infl">Kasım 2026</strong> ayına ait.</li>
+        <li>Son fiyat gözlemi <strong id="method-last-price">23 Aralık 2026</strong> tarihli, son enflasyon verisi <strong id="method-last-infl">Kasım 2026</strong> ayına ait.</li>
         <li>Veriler elle derlenir. Fark ettiğiniz bir hatayı <a href="mailto:bilgi@oguzergin.net">bilgi@oguzergin.net</a> adresine yazabilirsiniz.</li>
       </ul>
     </div>
@@ -1674,7 +1674,12 @@ const tantuniData = [
   {date:'2026-11-13', price:440, usd:8.74, minWage:28075, count:63.8, goldTL:6315.53},
   {date:'2026-11-26', price:440, usd:8.68, minWage:28075, count:63.8, goldTL:5835.11},
   {date:'2026-12-03', price:440, usd:8.64, minWage:28075, count:63.8, goldTL:5980.83},
+  {date:'2026-12-23', price:440, usd:8.53, minWage:28075, count:63.8, goldTL:5956.36},
 ];
+
+// Açıklanmış ama henüz yürürlüğe girmemiş asgari ücret. Ölçüm değildir, yalnız ücret grafiğinde koşullu çubuk çizer;
+// tantuniData'ya bu tarihte ya da sonrasında bir satır eklenince kendiliğinden kaybolur.
+const siradakiUcret = { date: '2027-01-01', minWage: 36521 };
 
 // Inflation chart data — 60 months, Ara 2021 – Kas 2026
 const inflationLabels = [
@@ -1890,6 +1895,14 @@ function buildWageChart() {
 
   const labels = tantuniData.map(d => fmtDate(d.date));
   const counts = tantuniData.map(d => d.count);
+  const sonVeri = tantuniData[tantuniData.length - 1];
+  const kosullu = sonVeri.date < siradakiUcret.date;
+  if (kosullu) {
+    labels.push(fmtDate(siradakiUcret.date));
+    counts.push(Math.round(siradakiUcret.minWage / sonVeri.price * 10) / 10);
+    document.getElementById('wage-kosullu').textContent =
+      `En sağdaki içi boş çubuk 2027 net asgari ücretiyle (₺${siradakiUcret.minWage.toLocaleString('tr-TR')}) hesaplandı, 1 Ocak'a kadar tantuniye zam gelmezse geçerli.`;
+  }
   const yariCizgi = tantuniData.find(d => d.date === '2020-12-17').count / 2;
   const yUst = Math.ceil((Math.max(...counts) + 5) / 20) * 20;
 
@@ -1897,6 +1910,7 @@ function buildWageChart() {
   const bantRengi = c => c >= 120 ? P.green : c >= 90 ? P.gold : c >= 60 ? P.orange : P.red;
   const colors = counts.map(c => bantRengi(c) + 'cc');
   const borderColors = counts.map(bantRengi);
+  if (kosullu) colors[colors.length - 1] = 'transparent';
 
   new Chart(ctx, {
     type: 'bar',
@@ -1907,7 +1921,7 @@ function buildWageChart() {
         data: counts,
         backgroundColor: colors,
         borderColor: borderColors,
-        borderWidth: 1,
+        borderWidth: ctx => kosullu && ctx.dataIndex === counts.length - 1 ? 2 : 1,
         borderRadius: 3,
       }]
     },
@@ -1929,6 +1943,7 @@ function buildWageChart() {
             },
             afterLabel(ctx) {
               const d = tantuniData[ctx.dataIndex];
+              if (!d) return [`  Fiyat: ₺${sonVeri.price} (zam gelmezse)`, `  Asgari: ₺${siradakiUcret.minWage.toLocaleString('tr-TR')}`];
               return [`  Fiyat: ₺${d.price}`, `  Asgari: ₺${d.minWage.toLocaleString('tr-TR')}`];
             }
           }
@@ -1943,6 +1958,13 @@ function buildWageChart() {
               borderWidth: 1.5,
               borderDash: [6, 4],
             }])),
+            ...(kosullu ? { kosulluEtiket: {
+              type: 'label',
+              xValue: counts.length - 1, yValue: counts[counts.length - 1],
+              yAdjust: -16, xAdjust: -18,
+              content: Math.round(counts[counts.length - 1]) + '?',
+              color: P.orange, backgroundColor: P.labelBg, borderRadius: 4, padding: 3, font: { size: 14, weight: 'bold' }
+            } } : {}),
             // Aralık 2020 baz değerinin yarısı: "alım gücü yarıya indi" çizgisi
             lineYari: {
               type: 'line',
