@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1200px; height: 1500px; }
+  body { font-family: 'Inter', sans-serif; color: #f0f0f5; position: relative; padding: 56px 60px 0;
+    background: radial-gradient(ellipse 60% 55% at 70% 30%, rgba(255,140,66,0.12) 0%, transparent 62%),
+                linear-gradient(150deg, #0f0f13 0%, #1a0f05 52%, #0f0a05 100%); }
+  .ust { display: flex; justify-content: space-between; align-items: baseline; }
+  .marka { font-size: 23px; font-weight: 700; color: #ff8c42; }
+  .tarih { font-size: 19px; color: #8585a5; font-weight: 500; }
+  h1 { font-size: 58px; font-weight: 900; letter-spacing: -1.2px; line-height: 1.1; margin-top: 26px; }
+  h1 span { color: #ff8c42; }
+  .alt-yazi { font-size: 22px; margin-top: 16px; color: #a8a8c4; font-weight: 500; line-height: 1.45; }
+  .kutular { display: grid; grid-template-columns: 1fr 1fr 1.12fr; gap: 16px; margin-top: 30px; }
+  .kutu { background: rgba(255,255,255,0.035); border: 1px solid rgba(255,255,255,0.07); border-radius: 16px; padding: 22px 28px; }
+  .kutu-ad { font-size: 19px; color: #9a9ab8; font-weight: 600; margin-bottom: 6px; }
+  .sayi { display: flex; align-items: baseline; gap: 16px; font-size: 64px; font-weight: 900; letter-spacing: -2px; }
+  .eski { color: #8a8aa6; } .ok { color: #ff8c42; font-weight: 700; }
+  .yeni { color: #ffb347; text-shadow: 0 0 34px rgba(255,179,71,0.45); }
+  .kutu-alt { font-size: 17px; color: #8585a5; margin-top: 4px; }
+  .grafik-ad { font-size: 24px; font-weight: 700; margin-top: 30px; }
+  .grafik { margin-top: 0; }
+  .lejant { display: flex; gap: 26px; color: #a8a8c4; font-size: 17px; margin-top: 12px; }
+  .lejant i { display: inline-block; width: 18px; height: 4px; border-radius: 2px; margin-right: 8px; vertical-align: middle; }
+  .not { margin-top: 26px; padding: 20px 24px; background: rgba(255,140,66,0.08); border-left: 3px solid #ff8c42;
+         border-radius: 10px; font-size: 22px; color: #d8d8ea; line-height: 1.55; }
+  .not b { color: #ffb347; }
+  .alt { position: absolute; left: 60px; right: 60px; bottom: 44px; border-top: 1px solid rgba(255,255,255,0.08);
+         padding-top: 20px; text-align: center; font-size: 25px; font-weight: 700; color: #ff8c42; }
+</style>
+</head>
+<body>
+  <div class="ust"><div class="marka">🌯 Tantuni Endeksi</div><div class="tarih">26 Aralık 2026</div></div>
+  <h1>Asgari ücret arttı<br><span>ama daha az tantuni alıyor</span></h1>
+  <div class="alt-yazi">1 Ocak 2026 ile 1 Ocak 2027 arası. Et tantuni, Ankara'da aynı işletme, bugün ₺495.</div>
+  <div class="kutular">
+    <div class="kutu"><div class="kutu-ad">Net asgari ücret</div>
+      <div class="sayi"><span class="eski">+%30</span></div>
+      <div class="kutu-alt">₺28.075 → ₺36.521</div></div>
+    <div class="kutu"><div class="kutu-ad">Tantuni fiyatı</div>
+      <div class="sayi"><span style="color:#ff6b78">+%37,5</span></div>
+      <div class="kutu-alt">₺360 → ₺495</div></div>
+    <div class="kutu"><div class="kutu-ad">Ücretle alınan tantuni</div>
+      <div class="sayi"><span class="eski">78</span><span class="ok">→</span><span class="yeni">74</span></div>
+      <div class="kutu-alt">geçen yılbaşı → bu yılbaşı</div></div>
+  </div>
+  <div class="grafik-ad">Asgari ücretle bir ayda kaç tantuni alınabiliyor?</div>
+  <div class="grafik"><svg viewBox="0 0 1080 610" width="1080" height="610" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8c42" stop-opacity="0.30"/><stop offset="1" stop-color="#ff8c42" stop-opacity="0.02"/></linearGradient></defs>
+<line x1="8" x2="1029.4" y1="417.1" y2="417.1" stroke="rgba(255,255,255,0.07)" stroke-dasharray="4 6"/>
+<text x="1078" y="422.1" text-anchor="end" fill="#6e6e8c" font-size="17.2">50</text>
+<line x1="8" x2="1029.4" y1="264.1" y2="264.1" stroke="rgba(255,255,255,0.07)" stroke-dasharray="4 6"/>
+<text x="1078" y="269.1" text-anchor="end" fill="#6e6e8c" font-size="17.2">100</text>
+<line x1="8" x2="1029.4" y1="111.2" y2="111.2" stroke="rgba(255,255,255,0.07)" stroke-dasharray="4 6"/>
+<text x="1078" y="116.2" text-anchor="end" fill="#6e6e8c" font-size="17.2">150</text>
+<line x1="35.7" x2="35.7" y1="40" y2="570.0" stroke="rgba(255,255,255,0.06)"/>
+<text x="41.7" y="600" fill="#8585a5" font-size="18.4" font-weight="600">2021</text>
+<line x1="193.8" x2="193.8" y1="40" y2="570.0" stroke="rgba(255,255,255,0.06)"/>
+<text x="199.8" y="600" fill="#8585a5" font-size="18.4" font-weight="600">2022</text>
+<line x1="351.8" x2="351.8" y1="40" y2="570.0" stroke="rgba(255,255,255,0.06)"/>
+<text x="357.8" y="600" fill="#8585a5" font-size="18.4" font-weight="600">2023</text>
+<line x1="509.9" x2="509.9" y1="40" y2="570.0" stroke="rgba(255,255,255,0.06)"/>
+<text x="515.9" y="600" fill="#8585a5" font-size="18.4" font-weight="600">2024</text>
+<line x1="668.4" x2="668.4" y1="40" y2="570.0" stroke="rgba(255,255,255,0.06)"/>
+<text x="674.4" y="600" fill="#8585a5" font-size="18.4" font-weight="600">2025</text>
+<line x1="826.4" x2="826.4" y1="40" y2="570.0" stroke="rgba(255,255,255,0.06)"/>
+<text x="832.4" y="600" fill="#8585a5" font-size="18.4" font-weight="600">2026</text>
+<line x1="984.5" x2="984.5" y1="40" y2="570.0" stroke="rgba(255,255,255,0.06)"/>
+<text x="990.5" y="600" fill="#8585a5" font-size="18.4" font-weight="600">2027</text>
+<line x1="8" x2="1029.4" y1="570.0" y2="570.0" stroke="rgba(255,255,255,0.14)"/>
+<path d="M8.0,151.8 H29.2 V151.8 H60.4 V89.9 H78.6 V89.9 H79.4 V89.9 H86.8 V89.9 H88.1 V89.9 H99.4 V137.9 H109.3 V137.9 H127.1 V137.9 H140.1 V177.2 H141.8 V177.2 H144.8 V224.4 H155.7 V224.4 H166.5 V224.4 H169.9 V224.4 H172.5 V224.4 H175.6 V224.4 H178.6 V261.4 H181.6 V282.0 H182.1 V282.0 H193.8 V136.4 H196.4 V136.4 H199.8 V175.8 H218.4 V175.8 H220.6 V198.3 H224.9 V198.3 H226.7 V244.8 H253.1 V244.8 H259.1 V244.8 H260.0 V280.9 H261.7 V280.9 H272.6 V196.1 H279.9 V233.5 H283.0 V233.5 H286.0 V233.5 H289.9 V233.5 H295.1 V233.5 H297.7 V233.5 H299.4 V233.5 H303.8 V233.5 H305.9 V233.5 H306.3 V264.1 H312.0 V264.1 H313.7 V264.1 H314.6 V264.1 H325.8 V264.1 H330.6 V264.1 H331.0 V289.6 H338.0 V289.6 H338.8 V289.6 H345.3 V289.6 H346.2 V311.2 H347.5 V311.2 H347.9 V329.7 H351.4 V329.7 H351.8 V198.3 H354.4 V198.3 H355.7 V198.3 H357.4 V198.3 H358.3 V223.1 H364.4 V223.1 H367.8 V223.1 H368.7 V244.8 H376.9 V244.8 H382.1 V244.8 H385.6 V280.9 H399.0 V280.9 H399.9 V309.8 H428.5 V309.8 H428.9 V353.2 H429.8 V353.2 H430.2 V279.4 H460.1 V279.4 H461.8 V301.7 H507.3 V301.7 H507.7 V337.5 H509.4 V337.5 H509.9 V223.3 H525.0 V223.3 H526.3 V272.8 H552.3 V272.8 H554.0 V310.0 H569.6 V310.0 H572.2 V322.4 H575.3 V322.4 H580.9 V322.4 H584.3 V333.6 H640.2 V333.6 H643.2 V338.9 H658.4 V338.9 H661.0 V348.7 H664.9 V348.7 H668.4 V282.3 H668.8 V294.0 H701.7 V294.0 H710.4 V294.0 H711.2 V310.0 H725.1 V310.0 H727.2 V328.5 H741.5 V328.5 H786.1 V328.5 H787.0 V344.6 H808.6 V344.6 H812.5 V358.7 H821.6 V358.7 H822.1 V376.8 H826.0 V376.8 H826.4 V331.5 H839.4 V331.5 H839.8 V337.9 H843.7 V337.9 H845.9 V352.6 H864.5 V352.6 H865.8 V352.6 H879.2 V352.6 H895.7 V352.6 H906.5 V352.6 H925.6 V352.6 H931.6 V352.6 H941.2 V352.6 H944.2 V365.5 H944.6 V365.5 H955.0 V374.8 H957.6 V374.8 H963.2 V374.8 H968.9 V374.8 H971.9 V374.8 H980.6 V374.8 H981.9 V396.5 H981.9 V570.0 H8.0 Z" fill="url(#g)"/>
+<path d="M8.0,151.8 H29.2 V151.8 H60.4 V89.9 H78.6 V89.9 H79.4 V89.9 H86.8 V89.9 H88.1 V89.9 H99.4 V137.9 H109.3 V137.9 H127.1 V137.9 H140.1 V177.2 H141.8 V177.2 H144.8 V224.4 H155.7 V224.4 H166.5 V224.4 H169.9 V224.4 H172.5 V224.4 H175.6 V224.4 H178.6 V261.4 H181.6 V282.0 H182.1 V282.0 H193.8 V136.4 H196.4 V136.4 H199.8 V175.8 H218.4 V175.8 H220.6 V198.3 H224.9 V198.3 H226.7 V244.8 H253.1 V244.8 H259.1 V244.8 H260.0 V280.9 H261.7 V280.9 H272.6 V196.1 H279.9 V233.5 H283.0 V233.5 H286.0 V233.5 H289.9 V233.5 H295.1 V233.5 H297.7 V233.5 H299.4 V233.5 H303.8 V233.5 H305.9 V233.5 H306.3 V264.1 H312.0 V264.1 H313.7 V264.1 H314.6 V264.1 H325.8 V264.1 H330.6 V264.1 H331.0 V289.6 H338.0 V289.6 H338.8 V289.6 H345.3 V289.6 H346.2 V311.2 H347.5 V311.2 H347.9 V329.7 H351.4 V329.7 H351.8 V198.3 H354.4 V198.3 H355.7 V198.3 H357.4 V198.3 H358.3 V223.1 H364.4 V223.1 H367.8 V223.1 H368.7 V244.8 H376.9 V244.8 H382.1 V244.8 H385.6 V280.9 H399.0 V280.9 H399.9 V309.8 H428.5 V309.8 H428.9 V353.2 H429.8 V353.2 H430.2 V279.4 H460.1 V279.4 H461.8 V301.7 H507.3 V301.7 H507.7 V337.5 H509.4 V337.5 H509.9 V223.3 H525.0 V223.3 H526.3 V272.8 H552.3 V272.8 H554.0 V310.0 H569.6 V310.0 H572.2 V322.4 H575.3 V322.4 H580.9 V322.4 H584.3 V333.6 H640.2 V333.6 H643.2 V338.9 H658.4 V338.9 H661.0 V348.7 H664.9 V348.7 H668.4 V282.3 H668.8 V294.0 H701.7 V294.0 H710.4 V294.0 H711.2 V310.0 H725.1 V310.0 H727.2 V328.5 H741.5 V328.5 H786.1 V328.5 H787.0 V344.6 H808.6 V344.6 H812.5 V358.7 H821.6 V358.7 H822.1 V376.8 H826.0 V376.8 H826.4 V331.5 H839.4 V331.5 H839.8 V337.9 H843.7 V337.9 H845.9 V352.6 H864.5 V352.6 H865.8 V352.6 H879.2 V352.6 H895.7 V352.6 H906.5 V352.6 H925.6 V352.6 H931.6 V352.6 H941.2 V352.6 H944.2 V365.5 H944.6 V365.5 H955.0 V374.8 H957.6 V374.8 H963.2 V374.8 H968.9 V374.8 H971.9 V374.8 H980.6 V374.8 H981.9 V396.5 H981.9" fill="none" stroke="#ff8c42" stroke-width="3.2" stroke-linejoin="round"/>
+<path d="M981.9,396.5 H984.5 V344.3 H1006.0" fill="none" stroke="#ffb347" stroke-width="3" stroke-dasharray="6 6"/>
+<polyline points="60.4,89.9 193.8,136.4 351.8,198.3 509.9,223.3 668.4,282.3 826.4,331.5" fill="none" stroke="#ff4757" stroke-width="2.2" stroke-dasharray="7 6" opacity="0.85"/>
+<line x1="826.4" y1="331.5" x2="984.5" y2="344.3" stroke="#ffb347" stroke-width="2.2" stroke-dasharray="3 5"/>
+<circle cx="60.4" cy="89.9" r="6.9" fill="#ff4757" stroke="#0f0f13" stroke-width="2"/>
+<text x="60.4" y="75.9" text-anchor="middle" fill="#ff6b78" font-size="24.1" font-weight="800">157</text>
+<circle cx="193.8" cy="136.4" r="6.9" fill="#ff4757" stroke="#0f0f13" stroke-width="2"/>
+<text x="193.8" y="122.4" text-anchor="middle" fill="#ff6b78" font-size="24.1" font-weight="800">142</text>
+<circle cx="351.8" cy="198.3" r="6.9" fill="#ff4757" stroke="#0f0f13" stroke-width="2"/>
+<text x="351.8" y="184.3" text-anchor="middle" fill="#ff6b78" font-size="24.1" font-weight="800">122</text>
+<circle cx="509.9" cy="223.3" r="6.9" fill="#ff4757" stroke="#0f0f13" stroke-width="2"/>
+<text x="509.9" y="209.3" text-anchor="middle" fill="#ff6b78" font-size="24.1" font-weight="800">113</text>
+<circle cx="668.4" cy="282.3" r="6.9" fill="#ff4757" stroke="#0f0f13" stroke-width="2"/>
+<text x="668.4" y="268.3" text-anchor="middle" fill="#ff6b78" font-size="24.1" font-weight="800">94</text>
+<circle cx="826.4" cy="331.5" r="6.9" fill="#ff4757" stroke="#0f0f13" stroke-width="2"/>
+<text x="826.4" y="317.5" text-anchor="middle" fill="#ff6b78" font-size="24.1" font-weight="800">78</text>
+<circle cx="984.5" cy="344.3" r="9.2" fill="#0f0f13" stroke="#ffb347" stroke-width="3"/>
+<text x="984.5" y="326.3" text-anchor="middle" fill="#ffb347" font-size="29.9" font-weight="900">74?</text>
+<circle cx="29.2" cy="151.8" r="6.9" fill="#c7c7dd"/>
+<text x="29.2" y="181.8" text-anchor="start" fill="#c7c7dd" font-size="21.8" font-weight="700">137</text>
+<circle cx="981.9" cy="396.5" r="8.0" fill="#ff8c42" stroke="#0f0f13" stroke-width="2.5"/>
+<text x="969.9" y="430.5" text-anchor="end" fill="#ff8c42" font-size="27.6" font-weight="900">57</text>
+</svg></div>
+  <div class="lejant"><span><i style="background:#ff8c42"></i>tantuni sayısı</span><span><i style="background:#ff4757"></i>her yılın en yüksek değeri</span><span><i style="background:#ffb347"></i>1 Ocak'a kadar fiyat değişmezse</span></div>
+  <div class="not">Her yılın en yüksek değeri 2021'den beri düşüyor: <b>157, 142, 122, 113, 94, 78</b>.
+    Tantuni fiyatı 1 Ocak'a kadar değişmezse 2027'de <b>74</b> olacak.</div>
+  <div class="alt">tantuni.oguzergin.net</div>
+</body>
+</html>
